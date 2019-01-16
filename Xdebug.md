@@ -1,11 +1,14 @@
-# Xdebug
-
 If Xdebug is enabled in the PHP interpreter, it will connect to a debug client (e.g. [PhpStorm](https://www.jetbrains.com/phpstorm) or `debugclient`) to start a debug session, using the DBGp protocol.
-
 
 Check your Xdebug configuration:
 
 	php -i |grep ^xdebug -A9
+
+If Xdebug is not enabled, edit your `php.ini` file and add
+
+    zend_extension="/path/to/xdebug.so"
+
+Use a separate `.ini` file with `php --php-ini` when performance degradation due to Xdebug affects existing php processes.
 
 # Configure remote debugging using a debug client
 
