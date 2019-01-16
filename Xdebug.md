@@ -1,8 +1,8 @@
 If Xdebug is enabled in the PHP interpreter, it will connect to a debug client (e.g. [PhpStorm](https://www.jetbrains.com/phpstorm) or `debugclient`) to start a debug session, using the DBGp protocol.
 
-Check your Xdebug configuration:
+## Check your Xdebug installation
 
-	php -i |grep ^xdebug -A9
+    php --modules | grep xdebug
 
 If Xdebug is not enabled, edit your `php.ini` file and add
 
@@ -10,11 +10,16 @@ If Xdebug is not enabled, edit your `php.ini` file and add
 
 Use a separate `.ini` file with `php --php-ini` when performance degradation due to Xdebug affects existing php processes.
 
+## Check your Xdebug configuration
+
+    php --info |grep ^xdebug -A9
+
+
 # Configure remote debugging using a debug client
 
 - Xdebug will connect to a debug client if `xdebug.remote_enable` is On.
 - Xdebug will initiate a debug connection when the script starts (`req`), or on error (`jit`). Specify with `xdebug.remote_mode`
-- If `xdebug.remote_connect_back` is On, Xdebug try to determine the client IP from HTTP headers specified by `xdebug.remote_addr_header`, defaulting to `X_FORWARDED_FOR` and `REMOTE_ADDR`.
+- If `xdebug.remote_connect_back` is On, Xdebug tries to determine the client IP from HTTP headers specified by `xdebug.remote_addr_header`, defaulting to `X_FORWARDED_FOR` and `REMOTE_ADDR`.
 - Otherwise, the client IP can be set using `xdebug.remote_host`, defaulting to `localhost`.
 - The client port is set using `xdebug.remote_port`, defaulting to 9000
 
@@ -24,7 +29,7 @@ There can be only a single `xdebug.remote_host` configured, so to support multip
 
 In that case use a DBGp proxy, and let every debug client register with a unique identifier, the IDE key.
 
-For example, the IDE key can be cofigured in PhpStorm using
+For example, the IDE key can be configured in PhpStorm using
 
 	Tools | DBGp proxy | Configuration
 
@@ -67,7 +72,7 @@ Its value can be empty, or it can be used to override the current settings in `p
 
 ## HTTP client
 
-When running a PHP script from an HTTP client, use one of the following methods to start  a debugging session:
+When running a PHP script from an HTTP client, use one of the following methods to start a debugging session:
 
 - using a GET parameter
 
