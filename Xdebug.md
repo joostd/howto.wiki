@@ -31,6 +31,34 @@ XDEBUG_CONFIG => remote_port=9001
 $_SERVER['XDEBUG_CONFIG'] => remote_port=9001
 ```
 
+## Test with debugclient
+
+A simple DBGp client is included with Xdebug
+
+    git clone git://github.com/xdebug/xdebug.git
+    cd xdebug/
+    cd debugclient/
+    ./buildconf 
+    ./configure --with-libedit
+    make
+    ./debugclient 
+
+The client will start listening on port 9000 (override with `-p`)
+
+## Test
+
+Start the built-in HTTP server with a test script
+
+    touch index.php
+    php --define xdebug.remote_enable=On --define xdebug.remote_autostart=On -S 0:8080 index.php
+
+Start the debug client
+
+    ./debugclient -1
+
+Trigger a debug session
+
+    curl http://0:8080/
 
 # Configure remote debugging using a debug client
 
