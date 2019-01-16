@@ -14,6 +14,23 @@ Use a separate `.ini` file with `php --php-ini` when performance degradation due
 
     php --info |grep ^xdebug -A9
 
+## Change your Xdebug configuration
+
+- edit file `php.ini`
+- overrule the `.ini` file with `php --define`
+- set environment variable `XDEBUG_CONFIG`
+
+For instance, to change the remote_port from the 9000 default to 9001:
+
+``` bash
+$ php --define xdebug.remote_port=9001 --info | grep remote_port
+xdebug.remote_port => 9001 => 9001
+$ XDEBUG_CONFIG="remote_port=9001" php --info | grep remote_port
+xdebug.remote_port => 9001 => 9000
+XDEBUG_CONFIG => remote_port=9001
+$_SERVER['XDEBUG_CONFIG'] => remote_port=9001
+```
+
 
 # Configure remote debugging using a debug client
 
