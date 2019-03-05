@@ -54,3 +54,5 @@ Certificate Request:
          86:8d:d9:a8:62:3d:8f:96:34:11:e1:5a:a8:84:3b:dc:10:5b:
          9e:53:35:02:d5:dd:bd:81:6d:09
 ```
+
+Note that although ed25529 is allowed in TLS, it is not implemented in browsers as the CA/B forum doesn't allow it (yet). See https://cabforum.org/pipermail/servercert-wg/2018-December/000466.html
