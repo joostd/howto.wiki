@@ -36,14 +36,22 @@ This data consist of [scan codes](https://en.wikipedia.org/wiki/Scancode).
 Note that the all-zeros scan code (`0000000000000000 `) means that no character was transmitted.
 
 As Yubikeys produce OTPs consisting of the limited set of characters (`bcdefghijklnrtuv`) used in 
-[modhex](https://developers.yubico.com/OTP/Modhex_Converter.html) encoding, we can use a simple script to retrieve the OTP.
+[modhex encoding](https://developers.yubico.com/OTP/Modhex_Converter.html), we can easily translate between the two using `tr`:  
 
+    alias decode="tr '\5\6\7\10\11\12\13\14\15\16\17\21\25\27\30\31\50' 'bcdefghijklnrtuv\n'"
+
+Refer to the table of [USB scan codes](https://www.win.tue.nl/~aeb/linux/kbd/scancodes-14.html) to translate each code to its corresponding modhex character.
+
+
+Now, we can use a simple script to retrieve the OTP:
 
 ```
-tshark -r ykotp.pcapng -Tfields -e usb.capdata | cut -c5-6  | grep -v 00 | xxd -r -p | tr '\5\6\7\10\11\12\13\14\15\16\17\21\25\27\30\31\50' 'bcdefghijklnrtuv\n'       
+$ tshark -r ykotp.pcapng -Tfields -e usb.capdata | cut -c5-6  | grep -v 00 | xxd -r -p | decode
 ccccccbtulitjgeijciegvulruugfbuujjrujfuinfil
 ```
 
-Refer to the table of [USB scan codes](https://www.win.tue.nl/~aeb/linux/kbd/scancodes-14.html) to translate each code to its corresponding modhex character.
+When validating the OTP, we can see that we are too late: it has already been validated:
+
+[[https://github.com/joostd/howto/blob/master/yk_replayed.png|alt=replayed]]
 
 See also: http://blog.joostd.nl/2014/02/21/yubikey.html
