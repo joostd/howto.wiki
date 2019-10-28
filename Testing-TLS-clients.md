@@ -1,4 +1,4 @@
-Check how secure your TLS client is using [How's My SSL?](https://www.howsmyssl.com). Useful for web browsers but also for other HTTPS clients, such as IoT devices, for which a [JSON API](https://www.howsmyssl.com/a/check) is available.
+Check how secure your TLS client is using [How's My SSL?](https://www.howsmyssl.com). Useful for web browsers but also for other HTTPS clients, such as [IoT devices](https://www.zerynth.com/blog/getting-started-with-python-and-arduino-mkr1000-for-secure-iot-projects/), for which a [JSON API](https://www.howsmyssl.com/a/check) is available.
  
 Check the [About](https://www.howsmyssl.com/s/about.html) page for information on what their rating means.
 
